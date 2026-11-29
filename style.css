@@ -1,0 +1,16 @@
+:root {
+    color-scheme: light dark;
+    background: #f6f2e8;
+    color: #27251f;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+    line-height: 1.8;
+}
+body { max-width: 44rem; margin: auto; padding: 3rem 1.25rem; }
+h1 { font-size: 2rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; margin-top: 2rem; }
+a { color: #415234; overflow-wrap: anywhere; }
+footer { margin-top: 3rem; border-top: 1px solid; padding-top: 1rem; }
+@media (prefers-color-scheme: dark) {
+    :root { background: #22201a; color: #f6f2e8; }
+    a { color: #c3d4ae; }
+}
