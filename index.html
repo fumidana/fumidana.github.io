@@ -3,16 +3,102 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Fumidana サポート</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#f5f1e7">
+    <meta name="description" content="文棚は読書記録アプリです。紙の本を読んだ時間やページ数を記録して、ひと月の読書を振り返れます。">
+    <title>文棚 Fumidana | 読書記録アプリ</title>
+    <link rel="icon" href="assets/icon.png">
+    <link rel="stylesheet" href="home.css?v=em-columns">
+    <script src="book.js?v=duo-viewport" defer></script>
 </head>
 <body>
-    <main>
-        <h1>Fumidana サポート</h1>
-        <p>Fumidanaは、手持ちのEPUBを読むことができ、紙の本と電子書籍の読書記録をまとめられるアプリです。</p>
-        <h2>お問い合わせ</h2>
-        <p>ご質問や不具合のご報告は、<a href="mailto:fumidana@googlegroups.com">fumidana@googlegroups.com</a>までお送りください。不具合の場合は、端末の機種、OSとアプリのバージョン、発生時の操作をお知らせください。</p>
+    <header class="masthead wrap">
+        <a class="brand" href="#top">
+            <img src="assets/icon.png" alt="" width="44" height="44">
+            <span><b>文棚</b><small>Fumidana</small></span>
+        </a>
+        <nav aria-label="ページ内リンク">
+            <a href="#record">読書記録</a>
+            <a href="support/">サポート</a>
+        </nav>
+    </header>
+
+    <main id="book" class="book wrap" tabindex="0" aria-label="文棚の紹介">
+        <section id="top" class="spread leaf" aria-labelledby="cover-title" data-title="表紙">
+            <div class="cover">
+                <div class="vertical cover-text">
+                    <p class="cover-type">読書記録アプリ</p>
+                    <h1 id="cover-title">ひと目でわかる<br>読書の記録。</h1>
+                    <p class="cover-description">日々の読書を月ごとに集計。カレンダーやグラフで振り返れます。</p>
+                </div>
+                <a class="download" href="https://apps.apple.com/jp/app/id6836804167">App Storeで見る</a>
+            </div>
+            <figure class="frontispiece">
+                <div class="screen">
+                    <img src="assets/statistics-phone.png?v=iphone-frame" alt="文棚の読書統計の概要、読書カレンダー、日ごとに読んだページ数の棒グラフ" width="490" height="1000">
+                </div>
+                <div class="cover-capture-compact">
+                    <img src="assets/statistics-charts.jpg?v=stacked" alt="文棚の読書統計の概要、読書カレンダー、日ごとに読んだページ数の棒グラフ" width="832" height="1004">
+                </div>
+                <figcaption>ひと月の読書記録</figcaption>
+            </figure>
+        </section>
+
+        <section id="record" class="chapter leaf" aria-labelledby="record-title" data-title="紙の本を記録">
+            <div class="chapter-text vertical">
+                <h2 id="record-title">本を開く。<br>腕元で計る。</h2>
+                <p>紙の本を開いたら、Apple Watchで計測。読み終わったら、しおりを挟んだページも腕元で記録できます。</p>
+            </div>
+            <figure class="chapter-visual watch-visual">
+                <img src="assets/watch.png" alt="Apple Watchで紙の本の読書時間を計測している画面" width="416" height="496" loading="lazy">
+            </figure>
+        </section>
+
+        <section id="month" class="chapter leaf" aria-labelledby="month-title" data-title="ひと月の読書">
+            <div class="chapter-text vertical">
+                <h2 id="month-title">ひと月の<br>読書を辿る。</h2>
+                <p>読んだ時間とページ数を、グラフやカレンダーで。ひと月の読書をまとめて振り返れます。</p>
+            </div>
+            <figure class="chapter-visual month-visual">
+                <img class="month-wide" src="assets/month.jpg" alt="文棚の読書時間と読書日数の統計カード" width="1200" height="900" loading="lazy">
+                <img class="month-compact" src="assets/month-compact.jpg" alt="文棚の読書時間と読書日数の統計カード" width="720" height="852" loading="lazy">
+            </figure>
+        </section>
+
+        <section id="epub" class="chapter leaf" aria-labelledby="epub-title" data-title="電子書籍を読む">
+            <div class="chapter-text vertical">
+                <h2 id="epub-title">電子書籍も、<br>文棚で読む。</h2>
+                <p>手持ちのEPUBを縦書きで。読んだ時間は、紙の本と同じ読書記録に残ります。</p>
+            </div>
+            <figure class="chapter-visual epub-visual">
+                <div class="screen">
+                    <img src="assets/reader-phone.png?v=iphone-frame" alt="文棚で日本語のEPUBを縦書き表示した画面" width="490" height="1000" loading="lazy">
+                </div>
+            </figure>
+        </section>
+
+        <section id="download" class="chapter closing leaf" aria-labelledby="download-title" data-title="ダウンロード">
+            <div class="chapter-text vertical">
+                <h2 id="download-title">文棚</h2>
+                <p>今日の読書から、記録をつけてみませんか。</p>
+            </div>
+            <div class="closing-actions">
+                <img src="assets/icon.png" alt="" width="55" height="55" loading="lazy">
+                <a class="download" href="https://apps.apple.com/jp/app/id6836804167">App Storeで見る</a>
+                <div class="support-links">
+                    <a href="support/">サポート</a>
+                    <a href="privacy/">プライバシーポリシー</a>
+                </div>
+            </div>
+        </section>
     </main>
-    <footer><a href="privacy/">プライバシーポリシー</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">利用規約（Apple標準EULA）</a></footer>
+
+    <nav class="page-turn wrap" aria-label="ページをめくる">
+        <a id="next-page" href="#record" aria-label="次のページへ">
+            <span class="page-hint-wide">横にスクロール</span>
+            <span class="page-hint-touch">右へスワイプ</span>
+        </a>
+        <output id="page-title" aria-live="polite">表紙</output>
+        <a id="previous-page" href="#top" hidden>前のページ</a>
+    </nav>
 </body>
 </html>
