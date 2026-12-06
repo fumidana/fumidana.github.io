@@ -157,7 +157,10 @@ a:focus-visible { outline: 3px solid #885c34; outline-offset: 5px; }
     display: block;
     width: min(16.25rem, 32cqh);
 }
-.frontispiece .screen { filter: drop-shadow(0 .65rem 1.05rem #152f4333); }
+.frontispiece .screen {
+    border-radius: 20% / 10%;
+    box-shadow: 0 .65rem 2.1rem #152f4333;
+}
 
 .chapter {
     display: grid;
