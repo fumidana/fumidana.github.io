@@ -3,6 +3,7 @@ const pages = Array.from(book.querySelectorAll(".leaf"));
 const next = document.querySelector("#next-page");
 const previous = document.querySelector("#previous-page");
 const title = document.querySelector("#page-title");
+const direction = getComputedStyle(book).direction === "rtl" ? -1 : 1;
 let current = -1;
 let pageWidth = book.clientWidth;
 let wheelAxis;
@@ -10,7 +11,7 @@ let wheelTimer;
 
 function updatePage() {
     if (!pageWidth || book.clientWidth !== pageWidth) return;
-    const index = Math.max(0, Math.min(pages.length - 1, Math.round(-book.scrollLeft / pageWidth)));
+    const index = Math.max(0, Math.min(pages.length - 1, Math.round(direction * book.scrollLeft / pageWidth)));
     if (current === index) return;
 
     current = index;
@@ -36,7 +37,7 @@ function followPageLink(event, offset) {
 
 function showLinkedPage() {
     const index = pages.findIndex(page => `#${page.id}` === location.hash);
-    if (index >= 0) book.scrollTo({ left: -index * pageWidth, behavior: "instant" });
+    if (index >= 0) book.scrollTo({ left: direction * index * pageWidth, behavior: "instant" });
     updatePage();
 }
 
@@ -48,7 +49,7 @@ new ResizeObserver(() => {
     if (!width || width === pageWidth) return;
 
     pageWidth = width;
-    if (current >= 0) book.scrollTo({ left: -current * pageWidth, behavior: "instant" });
+    if (current >= 0) book.scrollTo({ left: direction * current * pageWidth, behavior: "instant" });
     updatePage();
 }).observe(book);
 window.addEventListener("hashchange", showLinkedPage);
@@ -59,7 +60,7 @@ book.addEventListener("keydown", event => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
 
     event.preventDefault();
-    turnPage(event.key === "ArrowLeft" ? 1 : -1);
+    turnPage(event.key === "ArrowRight" ? direction : -direction);
 });
 
 book.addEventListener("wheel", event => {
@@ -73,6 +74,9 @@ book.addEventListener("wheel", event => {
     wheelTimer = setTimeout(() => { wheelAxis = undefined; }, 130);
 
     if (wheelAxis !== "vertical") return;
+    const leaf = pages[current];
+    if (leaf && getComputedStyle(leaf).overflowY === "auto" &&
+        (event.deltaY > 0 ? leaf.scrollHeight - leaf.clientHeight - leaf.scrollTop > 1 : leaf.scrollTop > 0)) return;
     event.preventDefault();
     if (startsGesture) turnPage(event.deltaY > 0 ? 1 : -1);
 }, { passive: false });

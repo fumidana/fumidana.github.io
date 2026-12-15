@@ -1,0 +1,51 @@
+.languages {
+    position: relative;
+    z-index: 5;
+    color: inherit;
+    width: fit-content;
+    font: 500 .875rem/1.4 -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.languages summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    min-height: 2.75rem;
+    padding: .4rem .25rem;
+}
+.languages summary::-webkit-details-marker { display: none; }
+.languages summary::after {
+    content: "";
+    width: .43rem;
+    height: .43rem;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-.1rem) rotate(45deg);
+}
+.languages[open] summary::after { transform: translateY(.1rem) rotate(225deg); }
+.languages div {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: #fffdf6;
+    color: #112c47;
+    border: 1px solid #d6cebb;
+    border-radius: .6rem;
+    box-shadow: 0 .45rem 1.25rem #132c4726;
+    width: 9rem;
+    padding: .3rem;
+}
+.languages div a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .6rem .75rem;
+    min-height: 2.75rem;
+    text-decoration: none;
+    border-radius: .35rem;
+    color: inherit;
+}
+.languages a:hover, .languages a:focus-visible { background: #edeadd; }
+.languages a[aria-current]::after { content: "✓"; }
+body > .languages { margin-left: auto; }

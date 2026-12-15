@@ -500,3 +500,23 @@ a:focus-visible { outline: 3px solid #885c34; outline-offset: 5px; }
     .book { scroll-behavior: auto; }
     #next-page:not(.has-turned) { animation: none; }
 }
+
+:root:lang(zh-Hant) {
+    --serif: "Songti TC", "Noto Serif TC", "PMingLiU", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+html:not(:lang(ja)) .watch-visual img { border-radius: 0; }
+html:not(:lang(ja)) .frontispiece .screen {
+    border-radius: 0;
+    box-shadow: none;
+    filter: drop-shadow(0 .65rem 1rem #152f4326);
+}
+.masthead nav { align-items: center; }
+@media (max-width: 23rem) {
+    .masthead nav > a[href="#record"] { display: none; }
+}
+:lang(zh-Hant) .chapter p { font-family: var(--serif); }
+:lang(zh-Hant) .cover h1 { line-height: 1.3; }
+@container book (max-width: 23rem) {
+    :lang(zh-Hant) #month .chapter-text p { max-inline-size: 12em; }
+}

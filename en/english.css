@@ -1,0 +1,209 @@
+:root:lang(en) {
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.english .brand b { letter-spacing: -.035em; }
+.english .masthead nav { flex-wrap: nowrap; }
+.english .masthead nav a { white-space: nowrap; }
+.english .book { direction: ltr; }
+.english .leaf { overflow-y: auto; }
+.english .spread {
+    display: grid;
+    grid-template: "cover image" minmax(min-content, 1fr) / minmax(0, 1fr) minmax(0, .94fr);
+    isolation: auto;
+    --cover-gutter: clamp(1.5rem, 5cqw, 5.25rem);
+}
+.english .spread .cover {
+    position: static;
+    display: grid;
+    z-index: auto;
+    grid-area: cover;
+    justify-items: start;
+    align-content: safe center;
+    gap: clamp(1rem, 3.2cqh, 1.9rem);
+    padding: clamp(.95rem, 5cqh, 3rem) var(--cover-gutter);
+    pointer-events: auto;
+}
+.english .cover-text,
+.english .chapter-text {
+    position: static;
+    z-index: auto;
+    height: auto;
+    inline-size: min(100%, 30rem);
+    padding: 0;
+    gap: clamp(.7rem, 2.4cqh, 1.35rem);
+    text-shadow: none;
+}
+.english .cover-type {
+    color: var(--muted);
+    font: 650 clamp(.69rem, 1.05cqw, .78rem)/1.35 var(--sans);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+.english .cover h1,
+.english .chapter h2 {
+    font-family: var(--serif);
+    font-weight: 700;
+    letter-spacing: -.052em;
+    line-height: 1.04;
+    white-space: normal;
+    text-wrap: balance;
+}
+.english .cover h1 {
+    max-inline-size: 12ch;
+    font-size: clamp(2rem, min(6.25cqw, 10cqh), 5rem);
+}
+.english .cover-description,
+.english .chapter p {
+    max-inline-size: 38ch;
+    font: 400 clamp(.91rem, 1.5cqw, 1.12rem)/1.6 var(--sans);
+    color: #364b51;
+    text-wrap: pretty;
+}
+.english .cover .download {
+    position: static;
+    min-height: 2.85rem;
+    padding-inline: 1.2rem;
+}
+.english .spread .frontispiece {
+    grid-area: image;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: safe center;
+    justify-content: stretch;
+    justify-items: center;
+    gap: min(.9rem, 2.6cqh);
+    padding: min(1.4rem, 4cqh) 1rem;
+    background: linear-gradient(90deg, #e4ddcd, #f7f3e9 19%, #f0ece1);
+    border: 0;
+    border-left: 1px solid var(--line);
+    border-radius: 0 7px 11px 0;
+}
+.english .spread figcaption {
+    width: auto;
+    font-size: .76rem;
+    letter-spacing: .045em;
+    text-align: center;
+}
+.english .frontispiece .screen {
+    display: block;
+    width: min(15.5rem, 35cqh);
+}
+.english .cover-capture-compact { display: none; }
+
+.english .chapter {
+    display: grid;
+    grid-template: "text illustration" minmax(min-content, 1fr) / minmax(0, .92fr) minmax(0, 1fr);
+    align-content: safe center;
+    align-items: center;
+    gap: clamp(1.25rem, 6cqw, 5.5rem);
+    padding: min(3.5rem, 8cqh) clamp(1.5rem, 7cqw, 6rem);
+    isolation: auto;
+}
+.english .chapter-text { justify-self: start; }
+.english .chapter h2 { font-size: clamp(1.9rem, min(5.3cqw, 9cqh), 4.1rem); }
+.english #record .chapter-text p { max-inline-size: 38ch; }
+.english .chapter-visual {
+    position: static;
+    width: min(100%, 28rem);
+    padding: min(1.8rem, 4cqh);
+}
+.english .chapter-visual > img {
+    max-height: 66cqh;
+    max-width: 100%;
+    object-fit: contain;
+}
+.english .watch-visual { width: min(100%, 21rem); }
+.english .watch-visual img { max-width: min(100%, 12rem); }
+.english .month-wide { display: block; }
+.english .month-compact { display: none; }
+.english .epub-visual { width: min(100%, 20rem); }
+.english .epub-visual .screen { width: min(100%, 12.5rem, 36cqh); }
+.english .closing-actions {
+    position: static;
+    width: auto;
+    transform: none;
+}
+.english .closing-actions .support-links { position: static; }
+.english #next-page { grid-column: 3; justify-self: end; animation: none; }
+.english #next-page::before { content: none; }
+.english #next-page::after { content: "→"; font-size: 1.2em; }
+.english #previous-page { grid-column: 1; justify-self: start; }
+.english #previous-page::before { content: "←"; font-size: 1.2em; }
+
+@media (max-width: 40rem) {
+    .english .brand b { font-size: 1.16rem; }
+    .english .masthead { gap: .45rem; }
+    .english .masthead nav { gap: .65rem; }
+    .english .spread {
+        --cover-gutter: clamp(1.2rem, 6.5cqw, 2.1rem);
+        grid-template: "cover" min-content "image" minmax(min-content, 1fr) / minmax(0, 1fr);
+    }
+    .english .spread .cover { gap: .9rem; padding-block: clamp(1rem, 4.9cqh, 2rem) 1rem; }
+    .english .cover-text { gap: .6rem; }
+    .english .cover h1 { font-size: clamp(2.05rem, min(10cqw, 7.35cqh), 3.2rem); }
+    .english .cover-description, .english .chapter p { font-size: .91rem; line-height: 1.53; }
+    .english .spread .frontispiece {
+        gap: .55rem;
+        padding: .72rem 1rem;
+        background: linear-gradient(180deg, #e9e2d2, #f5f0e5 65%);
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        border-radius: 0 0 11px 11px;
+    }
+    .english .frontispiece .screen { display: none; }
+    .english .spread .cover-capture-compact {
+        display: block;
+        width: min(60cqw, 38cqh, 15rem);
+    }
+    .english .chapter {
+        grid-template: "text" min-content "illustration" min-content / minmax(0, 1fr);
+        gap: clamp(.9rem, 3.5cqh, 1.75rem);
+        padding: clamp(1rem, 6cqh, 3rem) clamp(1.2rem, 6.5cqw, 2.1rem);
+    }
+    .english .chapter-text { gap: .6rem; }
+    .english .chapter h2 { font-size: clamp(1.95rem, min(9cqw, 7cqh), 3rem); }
+    .english .chapter-visual { width: min(100%, 19rem); padding: min(1.15rem, 3cqh); }
+    .english .chapter-visual > img { max-height: 45cqh; }
+    .english .watch-visual { width: min(100%, 13.5rem); }
+    .english .watch-visual img { max-width: min(100%, 9.25rem); }
+    .english .month-wide { display: none; }
+    .english .month-compact { display: block; }
+    .english .epub-visual { width: min(100%, 14rem); }
+    .english .epub-visual .screen { width: min(100%, 9.4rem, 23cqh); }
+    .english .closing { gap: 2.3rem; }
+    .english .closing-actions { justify-self: start; justify-items: start; }
+    .english .support-links { justify-content: start; }
+}
+
+@media (max-width: 22rem) {
+    .english .masthead nav a[href="#record"] { display: none; }
+}
+
+@media (max-height: 42rem) and (max-width: 40rem) {
+    .english .spread .cover { padding-block-start: 1rem; }
+    .english .spread .cover-capture-compact { width: min(60cqw, 32cqh, 13rem); }
+    .english .chapter-visual > img { max-height: 37cqh; }
+    .english .epub-visual .screen { width: min(100%, 18cqh); }
+}
+
+@media (max-height: 36rem) and (max-width: 40rem) {
+    .english .spread .cover-capture-compact { width: min(56cqw, 27cqh, 12rem); }
+    .english .spread figcaption { display: none; }
+}
+
+@media (max-height: 33rem) and (min-width: 36rem) {
+    .english .spread {
+        grid-template: "cover image" minmax(min-content, 1fr) / minmax(0, 1fr) minmax(0, .82fr);
+    }
+    .english .chapter {
+        grid-template: "text illustration" minmax(min-content, 1fr) / minmax(0, 1fr) minmax(0, .82fr);
+        padding: .9rem 1.85rem;
+    }
+    .english .spread .frontispiece { border-top: 0; border-left: 1px solid var(--line); }
+    .english .frontispiece .screen { display: block; width: min(11rem, 35cqh); }
+    .english .spread .cover-capture-compact { display: none; }
+    .english .chapter-visual > img { max-height: 60cqh; }
+    .english .epub-visual .screen { width: min(100%, 29cqh); }
+}
